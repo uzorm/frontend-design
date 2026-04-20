@@ -1,334 +1,464 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio| Home</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <meta name="description"
+        content="Imole — Creative Web Developer & Designer crafting beautiful digital experiences.">
+    <title>Imole | Creative Developer & Designer</title>
 
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @import "tailwindcss";
+
+        @theme {
+            --font-sans: 'Inter', ui-sans-serif, system-ui;
+            --font-display: 'Space Grotesk', sans-serif;
+            
+            --color-bg-primary: #0a0a0f;
+            --color-bg-secondary: #111118;
+            
+            --color-accent-1: #6c5ce7;
+            --color-accent-2: #a29bfe;
+            --color-accent-3: #00cec9;
+            
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            @keyframes orb-float {
+                0% { transform: translate(0, 0) scale(1); }
+                100% { transform: translate(30px, -30px) scale(1.1); }
+            }
+        }
+
+        @layer base {
+            body {
+                @apply bg-bg-primary text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-accent-1 selection:text-white;
+            }
+            
+            /* Animated Background Grain */
+            body::after {
+                content: '';
+                @apply fixed inset-0 z-0 opacity-[0.03] pointer-events-none;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            }
+
+            h1, h2, h3, h4 {
+                @apply font-display text-white tracking-tight;
+            }
+        }
+
+        @layer components {
+            .nav-link {
+                @apply text-sm font-medium text-slate-400 hover:text-white transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-accent-2 after:transition-all after:duration-300 hover:after:w-full;
+            }
+            .nav-link-active {
+                @apply text-white after:w-full;
+            }
+            
+            .btn-primary {
+                @apply inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-tr from-accent-1 to-accent-2 text-white font-semibold shadow-[0_4px_20px_rgba(108,92,231,0.2)] hover:shadow-[0_8px_30px_rgba(108,92,231,0.4)] hover:-translate-y-0.5 transition-all duration-300;
+            }
+            
+            .btn-ghost {
+                @apply inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/10 text-white font-medium hover:bg-white/5 hover:border-accent-2 hover:-translate-y-0.5 transition-all duration-300;
+            }
+
+            .glass-card {
+                @apply bg-white/[0.03] backdrop-blur-md border border-white/5 rounded-[2rem] hover:bg-white/[0.06] hover:border-white/10 transition-all duration-500 overflow-hidden;
+            }
+
+            .reveal {
+                @apply opacity-0 translate-y-8 transition-all duration-1000 ease-out-expo;
+            }
+            .reveal-active {
+                @apply opacity-100 translate-y-0;
+            }
+        }
+
+        @layer utilities {
+            .text-gradient {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3;
+            }
+            .orb {
+                @apply absolute rounded-full blur-[100px] pointer-events-none opacity-20 animate-[orb-float_8s_ease-in-out_infinite_alternate];
+            }
+        }
+    </style>
 </head>
 
-<body>
-    <!-- <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <div class="col1 bg-black w-32 h-48">
-            <h1 class="font-extrabold md:font-bold text-white">col 1</h1>
-            <h1 class="font-extrabold  text-white">col 1</h1>
-            <a href="https://tailwindcss.com/docs/grid-column" class="font-extrabold  text-white">Docs to Learn
-                tailwindcss</a>
-        </div>
-        <div class="col1 bg-red-500 w-32 h-48">
-            <h1 class="font-extrabold  text-white">col 2</h1>
-        </div>
-        <div class="col1 bg-green-500 w-32 h-48">
-            <h1>col 3</h1>
-        </div>
-        <div class="col1 bg-green-500 w-32 h-48">
-            <h1>col 3</h1>
-        </div>
-    </section>
+<body class="pt-20">
 
-    <section class="flex flex-col md:flex-row gap-4 ">
-        <div class="col1 bg-black w-32 h-48">
-            <h1 class="text-white">col 1 Flex </h1>
-        </div>
-        <div class="col1 bg-red-500 w-32 h-48">
-            <h1 class="text-white">col 2 Flex</h1>
-        </div>
-        <div class="col1 bg-black w-32 h-48">
-            <h1 class="text-white">col 1 Flex </h1>
-        </div>
-        <div class="col1 bg-red-500 w-32 h-48">
-            <h1 class="text-white">col 2 Flex</h1>
-        </div>
-        <div class="col1 bg-black w-32 h-48">
-            <h1 class="text-white">col 1 Flex </h1>
-        </div>
-        <div class="col1 bg-red-500 w-32 h-48">
-            <h1 class="text-white">col 2 Flex</h1>
-        </div>
-        <div class="col1 bg-black w-32 h-48">
-            <h1 class="text-white">col 1 Flex </h1>
-        </div>
-        <div class="col1 bg-red-500 w-32 h-48">
-            <h1 class="text-white">col 2 Flex</h1>
-        </div>
-    </section> -->
+    <!-- ─── Navigation ─── -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-[100] px-6 lg:px-12 py-5 backdrop-blur-xl bg-bg-primary/70 border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-display font-bold text-gradient">Imole.</a>
 
-    <nav class="flex items-center justify-between px-6 lg:px-8 py-4 bg-white shadow-sm relative">
-
-        <!-- Logo -->
-        <div class="text-xl font-semibold">
-            <a href="index.html">
-                Imole
-            </a>
-        </div>
-
-        <!-- Hamburger -->
-        <button id="menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-
-        <!-- Nav links -->
-        <ul id="menu" class="hidden lg:flex items-center gap-8 text-gray-600 font-medium">
-
-            <li>
-                <a href="service.html"
-                    class="px-4 py-2 rounded-full border-l-[0.5px] border-r-[0.5px] border-[oklch(0.65_0.15_240)] text-[oklch(70.4%_0.14_182.503)]">
-                    Services
-                </a>
-            </li>
-
-            <li>
-                <a href="works.html" class="hover:text-black">
-                    Works
-                </a>
-            </li>
-
-            <li>
-                <a href="note.html" class="hover:text-black">
-                    Notes
-                </a>
-            </li>
-
-            <li>
-                <a href="about.html" class="hover:text-black">
-                    About
-                </a>
-            </li>
-
-        </ul>
-
-
-        <!-- Right section -->
-        <div class="hidden lg:flex items-center gap-4">
-            <div class="text-gray-700 font-medium">
-                +234 9039067335
-            </div>
-
-            <button class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full hover:bg-gray-200">
-                <i class="fa-solid fa-phone text-[oklch(70.4%_0.14_182.503)]"></i>
-            </button>
-        </div>
-
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-lg lg:hidden z-50">
-
-            <ul class="flex flex-col gap-6 p-6 text-gray-600 font-medium">
-
-                <li>
-                    <a href="service.html"
-                        class="px-4 py-2 rounded-full border-l-[0.5px] border-r-[0.5px] border-[oklch(0.65_0.15_240)] text-[oklch(70.4%_0.14_182.503)]">
-                        Services
-                    </a>
-                </li>
-
-                <li>
-                    <a href="works.html" class="hover:text-black">
-                        Works
-                    </a>
-                </li>
-
-                <li>
-                    <a href="note.html" class="hover:text-black">
-                        Notes
-                    </a>
-                </li>
-
-                <li>
-                    <a href="about.html" class="hover:text-black">
-                        About
-                    </a>
-                </li>
-
-                <div class="flex items-center gap-4 pt-4 border-t">
-                    <div class="text-gray-700 font-medium">
-                        +234 9039067335
-                    </div>
-
-                    <button class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full">
-                        <i class="fa-solid fa-phone text-[oklch(70.4%_0.14_182.503)]"></i>
-                    </button>
-                </div>
-
+            <ul class="hidden md:flex items-center gap-10">
+                <li><a href="index.html" class="nav-link nav-link-active">Home</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <li><a href="works.html" class="nav-link">Works</a></li>
+                <li><a href="note.html" class="nav-link">Notes</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
             </ul>
 
-        </div>
+            <a href="#contact"
+                class="hidden md:inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-white/10 text-sm font-medium hover:bg-accent-1/10 hover:border-accent-1 transition-all">
+                <i class="fa-solid fa-paper-plane text-accent-2"></i>
+                Let's Talk
+            </a>
 
+            <button id="nav-toggle"
+                class="md:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-white/5 transition-colors">
+                <span class="w-6 h-0.5 bg-white rounded-full transition-transform" id="line1"></span>
+                <span class="w-6 h-0.5 bg-white rounded-full transition-opacity" id="line2"></span>
+                <span class="w-6 h-0.5 bg-white rounded-full transition-transform" id="line3"></span>
+            </button>
+        </div>
     </nav>
 
-    <!--Hero section-->
-    <section class="bg-[#f7f6f2] min-h-screen flex items-center px-6 md:px-10 lg:px-16 py-10 -mt-[100px]">
-        <div class="max-w-7x1 mx-auto w-full
-        grid grid-cols-1
-        md:grid-cols-2
-        lg:grid-cols-3
-        items-center gap-10">
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[99] bg-bg-primary/98 backdrop-blur-2xl flex hidden flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-500">
+        <a href="index.html"
+            class="text-4xl font-display font-bold text-white hover:text-accent-2 transition-colors">Home</a>
+        <a href="service.html"
+            class="text-4xl font-display font-bold text-slate-400 hover:text-white transition-colors">Services</a>
+        <a href="works.html"
+            class="text-4xl font-display font-bold text-slate-400 hover:text-white transition-colors">Works</a>
+        <a href="note.html"
+            class="text-4xl font-display font-bold text-slate-400 hover:text-white transition-colors">Notes</a>
+        <a href="about.html"
+            class="text-4xl font-display font-bold text-slate-400 hover:text-white transition-colors">About</a>
+        <a href="#contact" class="btn-primary mt-4">Let's Talk</a>
+    </div>
 
-            <!--Left content-->
-            <div class="text-center lg:text-left">
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl
-            font-semibold text-gray-800 leading-tight">
-                    Hey There, <br>
-                    I'm Imole
-                </h1>
-                <p class="mt-6 text-sm relative top-20
-                text-[oklch(0.65_0.2_30)]">
-                    <a href="#">imoleemmanuel17@gmail.com</a>
-                </p>
-                <div class="mt-auto lg:mt-50 flex gap-4">
-                    <h2 class="text-3xl lg:text-4xl
-                    font-semibold text-gray-800">
-                        2
-                    </h2>
-                    <p class="text-gray-600 text-sm ">
-                        YEARS <br> EXPERIENCE
-                    </p>
-                </div>
-            </div>
+    <main id="main-content">
+        <!-- ─── Hero ─── -->
+        <section class="min-h-[90vh] flex items-center px-6 lg:px-12 relative overflow-hidden">
+            <!-- Background Orbs -->
+            <div class="orb w-[500px] h-[500px] -top-20 -right-20 bg-accent-1/30"></div>
+            <div class="orb w-[400px] h-[400px] -bottom-20 -left-20 bg-accent-3/20"></div>
 
-            <!--center image-->
-            <div class="relative flex justify-center order-first lg:order-none">
-                <!--splash-->
-                <img src="./image/splash.png" alt="" width="250" class="mt-[90px]">
-
-                <!-- <div class="relative"> -->
-                <img src="./image/profile.png" alt="profile" width="500" class="absolute right-0 top-51">
-                <!-- </div> -->
-            </div>
-
-            <!--Right content-->
-            <div class="text-center lg:text-left -mt-[110px]">
-                <p class="text-gray-600 text-sm leading-relaxed relative top-10">
-                    I design beautiful simple <br>
-                    things, And I love what I do.
-                </p>
-
-                <div class="mt-10 lg:mt-20
-                flex flex-col
-                items-center
-                lg:items-end">
-
-                    <div class="w-14 h-14 lg:w-16 lg:h-16 rounded-full border-2 border-black relative top-50 right-60">
-                        <i class="fa-solid fa-tree text-5xl mt-2"></i>
-                    </div>
-                    <p class="mt-4 text-sm text-gray-700 relative top-50 right-53 text-center">
-                        IDF CERTIFIED <br>
-                        PROFESSIONAL <br>
-                        WEB DEVELOPER
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-    <section class="py-16 px-6 lg:px-20">
-        <div class="grid lg:grid-cols-2 gap-10 items-center">
-            <!--left cards-->
-            <div class="space-y-6">
-                <!--card 1-->
-                <div class="flex items-center gap-4 bg-white shadow-sm rounded-2xl p-6">
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center relative z-10">
+                <div class="reveal" data-reveal>
                     <div
-                        class="w-14 h-14 bg-[oklch(0.30_0.18_180)] rounded-full flex items-center justify-center text-white">
-                        <i class="fa-solid fa-laptop"></i>
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/5 text-xs font-medium text-accent-2 mb-8">
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent-3 animate-pulse"></span>
+                        Available for Work
                     </div>
 
-                    <div class="font-semibold text-lg text-gray-800">
-                        <h3 class="font-semibold text-lg text-gray-800">
-                            website Design
-                        </h3>
-                        <p class="text-sm text-gray-500">
-                            76 projects
-                        </p>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[1.05] mb-6">
+                        Hey There,<br>
+                        I'm <span class="text-gradient">Imole</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-400 max-w-lg mb-10 leading-relaxed">
+                        I design beautiful, simple things & I love what I do.
+                        Crafting impactful digital experiences with purpose and precision.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="btn-primary">
+                            <i class="fa-solid fa-sparkles"></i>
+                            Start a Project
+                        </a>
+                        <a href="works.html" class="btn-ghost group">
+                            View My Work
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
                     </div>
                 </div>
-                <!--card2-->
-                <div class="flex items-center gap-4 bg-white shadow-sm rounded-2xl p-6">
-                    <div class="w-14 h-14 bg-yellow-400 rounded-full flex items-center justify-center text-white">
-                        <i class="fa-solid fa-mobile"></i>
+
+                <div class="relative reveal flex justify-center lg:justify-end" data-reveal
+                    style="transition-delay: 200ms;">
+                    <div
+                        class="relative w-full max-w-[420px] aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent z-10">
+                        </div>
+                        <img src="./image/profile.png" alt="Profile" class="w-full h-full object-cover">
                     </div>
 
-                    <div class="font-semibold text-lg text-gray-800">
-                        <h3 class="font-semibold text-lg text-gray-800">
-                            Mobile App Design
-                        </h3>
-                        <p class="text-sm text-gray-500">
-                            63 projects
-                        </p>
-                    </div>
-                </div>
-                <!--card 3-->
-                <div class="flex items-center gap-4 bg-white shadow-sm rounded-2xl p-6">
-                    <div class="w-14 h-14 bg-orange-500 rounded-full flex items-center justify-center text-white">
-                        <i class="fa-brands fa-airbnb"></i>
+                    <!-- Floating Badges -->
+                    <div
+                        class="absolute bottom-12 -left-10 glass-card px-6 py-4 animate-[orb-float_4s_ease-in-out_infinite_alternate]">
+                        <div class="text-3xl font-display font-bold text-accent-2">2+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Years Experience
+                        </div>
                     </div>
 
-                    <div class="font-semibold text-lg text-gray-800">
-                        <h3 class="font-semibold text-lg text-gray-800">
-                            Brand Identity
-                        </h3>
-                        <p class="text-sm text-gray-500">
-                            47 projects
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!--Right content-->
-            <div class="relative bottom-10">
-                <h2 class="text-3xl lg:text-5xl font-semibold text-gray-800 mb-6">
-                    How do I help?
-                </h2>
-                <p class="text-gray-600 leading-relaxed mb-4">
-                    I help you with effective solutions and solvve your
-                    problems by using a structured design process to
-                    create impactful digital products. I also support and
-                    enhance your business growth.
-                </p>
-
-                <p class="text-gray-600 leading-relaxed mt-10">
-                    I bring ideas to life with purpose and precision
-                    Let's create somtheing exceptional.
-                </p>
-                <!--stats-->
-                <div class="flex gap-10 relative top-15">
-                    <div>
-                        <h3 class="text-3xl lg:text-4xl font-semibold text-gray-800">
-                            285+
-                        </h3>
-                        <p class="text-gray-500 textw-sm">
-                            Projects Completed
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 class="text-3xl lg:4xl font-semibold text-gray-800">
-                            190+
-                        </h3>
-                        <p class="text-gray-500 text-sm">
-                            Happy Clients
-                        </p>
+                    <div
+                        class="absolute top-12 -right-8 glass-card px-5 py-4 flex flex-col items-center gap-1 animate-[orb-float_5s_ease-in-out_infinite_alternate-reverse]">
+                        <i class="fa-solid fa-certificate text-xl text-accent-3"></i>
+                        <div class="text-[11px] font-bold text-white">IDF Certified</div>
+                        <div class="text-[9px] text-slate-500">Web Developer</div>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- ─── Services ─── -->
+        <section class="py-24 px-6 lg:px-12 bg-bg-secondary border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-xl mb-20 reveal" data-reveal>
+                    <div
+                        class="flex items-center gap-3 text-accent-2 text-xs font-bold uppercase tracking-[0.2em] mb-4">
+                        <span class="w-10 h-[1px] bg-accent-2"></span>
+                        What I Do
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">How Do I Help?</h2>
+                    <p class="text-slate-400 leading-relaxed">
+                        I deliver effective solutions using a structured design process to create impactful digital
+                        products that support and enhance your business growth.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="glass-card p-10 group reveal" data-reveal style="transition-delay: 0ms;">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-accent-1/10 flex items-center justify-center text-accent-2 text-xl mb-8 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Website Design</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                            Responsive, performant websites that captivate visitors and convert them into loyal clients
+                            with clean visual storytelling.
+                        </p>
+                        <div class="text-xs font-bold text-slate-500 tracking-widest uppercase">76 Projects</div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="glass-card p-10 group reveal" data-reveal style="transition-delay: 100ms;">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-accent-3/10 flex items-center justify-center text-accent-3 text-xl mb-8 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Mobile App Design</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                            Intuitive mobile interfaces with seamless user flows, micro-interactions, and thoughtful
+                            gestures for native-feel apps.
+                        </p>
+                        <div class="text-xs font-bold text-slate-500 tracking-widest uppercase">63 Projects</div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="glass-card p-10 group reveal" data-reveal style="transition-delay: 200ms;">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-[#fdcb6e]/10 flex items-center justify-center text-[#fdcb6e] text-xl mb-8 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Brand Identity</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                            Holistic brand systems — from logo concepts to full visual identity guides — that tell your
+                            story with clarity and conviction.
+                        </p>
+                        <div class="text-xs font-bold text-slate-500 tracking-widest uppercase">47 Projects</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── About ─── -->
+        <section class="py-24 px-6 lg:px-12 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal" data-reveal>
+                    <div
+                        class="flex items-center gap-3 text-accent-2 text-xs font-bold uppercase tracking-[0.2em] mb-4">
+                        <span class="w-10 h-[1px] bg-accent-2"></span>
+                        About Me
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">I Bring Ideas to Life with Purpose &
+                        Precision</h2>
+                    <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+                        I help you with effective solutions and solve your problems by using a structured design process
+                        to create impactful digital products.
+                    </p>
+                    <div class="pl-6 border-l-2 border-accent-1 mb-10">
+                        <p class="text-xl font-medium text-white italic">"Let's create something exceptional together —
+                            where great design meets real results."</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-8 pt-10 border-t border-white/5">
+                        <div>
+                            <div class="text-4xl font-display font-bold text-white mb-2 counter" data-target="285">0
+                            </div>
+                            <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Projects Done
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-display font-bold text-white mb-2 counter" data-target="190">0
+                            </div>
+                            <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Happy Clients
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 reveal" data-reveal style="transition-delay: 200ms;">
+                    <div class="h-[400px] rounded-3xl overflow-hidden border border-white/10 row-span-2">
+                        <img src="./image/ux.png"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="h-[192px] rounded-3xl overflow-hidden border border-white/10">
+                        <img src="./image/dashboard.png"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="h-[192px] rounded-3xl overflow-hidden border border-white/10">
+                        <img src="./image/mobile.png"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Selected Works ─── -->
+        <section class="py-24 px-6 lg:px-12 bg-bg-secondary border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div class="max-w-xl reveal" data-reveal>
+                        <div
+                            class="flex items-center gap-3 text-accent-2 text-xs font-bold uppercase tracking-[0.2em] mb-4">
+                            <span class="w-10 h-[1px] bg-accent-2"></span>
+                            Portfolio
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-bold">Selected Works</h2>
+                    </div>
+                    <a href="works.html" class="btn-ghost reveal" data-reveal>
+                        View All
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Work 1 -->
+                    <a href="#"
+                        class="group relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/10 reveal"
+                        data-reveal>
+                        <img src="./image/travel.png"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+                            <div class="text-accent-2 text-sm font-bold uppercase tracking-widest mb-1">Website Design
+                            </div>
+                            <h3 class="text-3xl font-bold text-white">Travel Agency</h3>
+                        </div>
+                    </a>
+
+                    <!-- Work 2 -->
+                    <a href="#"
+                        class="group relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/10 reveal"
+                        data-reveal style="transition-delay: 100ms;">
+                        <img src="./image/interior.png"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+                            <div class="text-accent-2 text-sm font-bold uppercase tracking-widest mb-1">Brand Identity
+                            </div>
+                            <h3 class="text-3xl font-bold text-white">Interior Studio</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Contact ─── -->
+        <section id="contact" class="py-24 px-6 lg:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-card p-10 lg:p-20 grid lg:grid-cols-2 gap-16 items-center reveal" data-reveal>
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6">Let's Create Something Exceptional</h2>
+                        <p class="text-lg text-slate-400 mb-12">
+                            Have a project in mind? I'd love to hear about it. Drop me a line and let's build something
+                            great together.
+                        </p>
+
+                        <div class="space-y-6">
+                            <a href="mailto:imoleemmanuel17@gmail.com"
+                                class="flex items-center gap-4 text-slate-400 hover:text-white transition-colors group">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent-1 group-hover:bg-accent-1 group-hover:text-white transition-all">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                imoleemmanuel17@gmail.com
+                            </a>
+                            <a href="tel:+2349039067335"
+                                class="flex items-center gap-4 text-slate-400 hover:text-white transition-colors group">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent-1 group-hover:bg-accent-1 group-hover:text-white transition-all">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                +234 903 906 7335
+                            </a>
+                        </div>
+
+                        <div class="flex gap-4 mt-12 pt-12 border-t border-white/5">
+                            <a href="https://github.com/uzorm" target="_blank"
+                                class="w-11 h-11 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-slate-400 hover:text-accent-2 hover:bg-accent-2/10 hover:border-accent-2 hover:-translate-y-1 transition-all"><i
+                                    class="fa-brands fa-github"></i></a>
+                            <a href="http://linkedin.com/in/imole-emmanuel-73aaba269" target="_blank"
+                                class="w-11 h-11 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-slate-400 hover:text-accent-2 hover:bg-accent-2/10 hover:border-accent-2 hover:-translate-y-1 transition-all"><i
+                                    class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-11 h-11 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-slate-400 hover:text-accent-2 hover:bg-accent-2/10 hover:border-accent-2 hover:-translate-y-1 transition-all"><i
+                                    class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <form class="flex flex-col gap-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Your
+                                    Name</label>
+                                <input type="text" placeholder="John Doe"
+                                    class="bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-white focus:outline-none focus:border-accent-1 transition-colors">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Email
+                                    Address</label>
+                                <input type="email" placeholder="john@example.com"
+                                    class="bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-white focus:outline-none focus:border-accent-1 transition-colors">
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label
+                                class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Message</label>
+                            <textarea rows="5" placeholder="Tell me about your project..."
+                                class="bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-white focus:outline-none focus:border-accent-1 transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary justify-center mt-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ─── Footer ─── -->
+    <footer class="py-12 px-6 lg:px-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-sm text-slate-500">&copy; 2026 Imole. All Rights Reserved.</p>
+            <a href="#navbar"
+                class="text-sm font-medium text-slate-400 hover:text-accent-2 flex items-center gap-2 transition-colors">
+                Back to Top
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
         </div>
-    </section>
-    <footer>
-        <hr>
-        <p class="text-gray-500 text-center">
-            Imole | &copy; 2026.All Rights Reserved
-        </p>
     </footer>
 
-
-
-
+    <script src="./javascript/script.js"></script>
 </body>
 
 </html>
